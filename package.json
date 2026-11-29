@@ -66,11 +66,17 @@
     "build:prod": "bunx eas-cli@latest build --profile production",
     "build:prod:android": "bunx eas-cli@latest build -p android --profile production",
     "build:prod:ios": "bunx eas-cli@latest build -p ios --profile production",
+    "build:playstore": "bunx eas-cli@latest build -p android --profile production",
+    "build:appstore": "bunx eas-cli@latest build -p ios --profile production",
+    "release:playstore": "bunx eas-cli@latest build -p android --profile production --auto-submit",
+    "release:appstore": "bunx eas-cli@latest build -p ios --profile production --auto-submit",
     "build:list": "bunx eas-cli@latest build:list",
     "build:view": "bunx eas-cli@latest build:view",
     "submit": "bunx eas-cli@latest submit --profile production",
     "submit:android": "bunx eas-cli@latest submit -p android --profile production",
-    "submit:ios": "bunx eas-cli@latest submit -p ios --profile production"
+    "submit:ios": "bunx eas-cli@latest submit -p ios --profile production",
+    "submit:playstore": "bunx eas-cli@latest submit -p android --profile production",
+    "submit:appstore": "bunx eas-cli@latest submit -p ios --profile production"
   },
   "private": true,
   "patchedDependencies": {

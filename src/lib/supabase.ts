@@ -9,10 +9,10 @@
  * The URL and publishable key are public by design. RLS is what keeps rows
  * private; the secret key must never reach the app.
  */
-import 'expo-sqlite/localStorage/install';
-
 import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
+
+import { sessionStorage } from '@/lib/session-storage';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -25,7 +25,9 @@ if (!supabaseUrl || !supabaseKey) {
 
 export const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
-    storage: localStorage,
+    // Omitted on the Node server export, where supabase-js falls back to an
+    // in-memory adapter; native gets the SQLite-backed localStorage.
+    ...(sessionStorage ? { storage: sessionStorage } : {}),
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
